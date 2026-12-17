@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GlowPaw — single-product storefront
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Zustand (persisted cart)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| **Price** (`priceCents: 2499`), colors, gallery images | `src/config/product.ts` |
+| Contact email, shipping region | `src/config/product.ts` → `site` |
+| Feature copy, FAQ, lifestyle moments | `src/content/copy.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Product photos
+Photos live in `public/products/` and are listed in `gallery` in `src/config/product.ts`. Supplier originals are in `supplier-originals/`.
 
-## Learn More
+## Stripe Checkout
 
-To learn more about Next.js, take a look at the following resources:
+Wired up and ready — it switches on as soon as keys are present.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | Role |
+| --- | --- |
+| `src/app/api/checkout/route.ts` | Validates the cart server-side, creates a Checkout Session (US shipping address, phone). |
+| `src/app/api/stripe/webhook/route.ts` | Verifies Stripe's signature; handles `checkout.session.completed` (add fulfillment there). |
+| `src/app/checkout/success/page.tsx` | Order confirmation; empties the cart once paid. |
+| `src/lib/stripe.ts` | Server-only Stripe client. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Setup (test mode first)
+1. `cp .env.example .env.local`
+2. Stripe Dashboard → Developers → API keys → copy the **test** secret key into `STRIPE_SECRET_KEY`.
+3. Restart `npm run dev`, add to cart, Checkout → pay with card `4242 4242 4242 4242`, any future date, any CVC.
 
-## Deploy on Vercel
+### Webhook
+- **Local:** `stripe listen --forward-to localhost:3000/api/stripe/webhook` (Stripe CLI) → paste the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`.
+- **Live:** Dashboard → Developers → Webhooks → add endpoint `https://YOUR-DOMAIN/api/stripe/webhook`, event `checkout.session.completed` → copy its signing secret.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Shipping
+Create shipping rates in Dashboard → Product catalog → Shipping rates, then list their ids in `STRIPE_SHIPPING_RATE_IDS`. Without them, checkout collects the address but charges no shipping.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Going live
+Swap in `sk_live_...`, a live webhook secret, and your real `NEXT_PUBLIC_SITE_URL` in your host's environment settings (e.g. Vercel → Settings → Environment Variables).
+
+## Before launch
+- Swap in real product photos.
+- Confirm the color list matches what you stock.
+- Replace `hello@glowpaw.com` with your real inbox.
+- Add shipping / returns / privacy / terms pages and link them in the footer.
+- Add verified specs (length, run time, charging method, light modes) once confirmed.
