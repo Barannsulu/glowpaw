@@ -93,6 +93,24 @@ export const site = {
   contactEmail: "hello@glowpaw.com",
   shipsTo: "the United States",
   copyrightYear: 2026,
+  /** ← Your LLC's exact legal name, e.g. "GlowPaw LLC". Shown on the policy pages. */
+  legalName: "GlowPaw",
+};
+
+/** Store policies — edit here; the Shipping, Returns, Privacy and Terms pages read from this. */
+export const policies = {
+  lastUpdated: "December 18, 2026",
+  shipping: {
+    free: true,
+    processing: "1–3 business days",
+    transit: "3–7 business days",
+    /** Delivery estimate shown at Stripe Checkout (processing + transit), in business days. */
+    estimateDays: { min: 4, max: 10 },
+  },
+  returns: {
+    days: 30,
+    customerPaysReturnShipping: true,
+  },
 };
 
 export function getVariant(id: string): Variant | undefined {

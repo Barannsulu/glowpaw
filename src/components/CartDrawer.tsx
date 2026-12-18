@@ -132,7 +132,7 @@ export default function CartDrawer() {
                   <span className="text-white/60">Subtotal</span>
                   <span className="font-display text-2xl tabular-nums">{formatPrice(subtotal)}</span>
                 </div>
-                <p className="mt-1 text-xs text-white/40">Shipping and taxes calculated at checkout.</p>
+                <p className="mt-1 text-xs text-white/40">Free US shipping. Taxes, if any, calculated at checkout.</p>
                 <AnimatePresence>
                   {notice && (
                     <motion.p

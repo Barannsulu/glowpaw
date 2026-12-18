@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { product, site } from "@/config/product";
 import { formatPrice } from "@/lib/format";
 import LeashArt from "./LeashArt";
@@ -39,9 +40,12 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <Logo />
         <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/55" aria-label="Footer">
-          <a href="#shop" className="hover:text-white">Shop</a>
-          <a href="#after-dark" className="hover:text-white">After dark</a>
-          <a href="#faq" className="hover:text-white">FAQ</a>
+          <Link href="/#shop" className="hover:text-white">Shop</Link>
+          <Link href="/#faq" className="hover:text-white">FAQ</Link>
+          <Link href="/shipping" className="hover:text-white">Shipping</Link>
+          <Link href="/returns" className="hover:text-white">Returns</Link>
+          <Link href="/privacy" className="hover:text-white">Privacy</Link>
+          <Link href="/terms" className="hover:text-white">Terms</Link>
           <a href={`mailto:${site.contactEmail}`} className="hover:text-white">Contact</a>
         </nav>
         <p className="text-sm text-white/35">© {site.copyrightYear} {site.brand}. All rights reserved.</p>

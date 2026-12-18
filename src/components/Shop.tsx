@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useCart } from "@/store/cart";
-import { product, site } from "@/config/product";
+import { policies, product, site } from "@/config/product";
 import { formatPrice } from "@/lib/format";
 import { Eyebrow, QtyStepper, Reveal, Swatches, useSelectedVariant } from "./ui";
 import { useBuy } from "./useBuy";
@@ -197,7 +198,14 @@ function BuyBox() {
           </span>
         </li>
         <li className="flex gap-3">
-          <Dot /> Ships to addresses in {site.shipsTo}. Shipping shown at checkout.
+          <Dot />
+          <span>
+            Free shipping to addresses in {site.shipsTo}.{" "}
+            <Link href="/returns" className="underline decoration-white/25 underline-offset-4 hover:text-white">
+              {policies.returns.days}-day returns
+            </Link>
+            .
+          </span>
         </li>
       </ul>
     </div>

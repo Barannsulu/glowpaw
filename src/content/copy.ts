@@ -1,4 +1,4 @@
-import { product, site } from "@/config/product";
+import { policies, product, site } from "@/config/product";
 
 const { specs } = product;
 
@@ -43,7 +43,11 @@ export const faqs = [
   },
   {
     q: "Where do you ship?",
-    a: `We currently ship to addresses in ${site.shipsTo}. Shipping options and costs are shown at checkout.`,
+    a: `We ship to addresses in ${site.shipsTo}, and shipping is free. Orders ship within ${policies.shipping.processing} and usually arrive ${policies.shipping.transit} after that. See our Shipping Policy for details.`,
+  },
+  {
+    q: "What if it's not right for us?",
+    a: `You can return it within ${policies.returns.days} days of delivery. See our Return & Refund Policy for how it works.`,
   },
   {
     q: "How can I reach you?",

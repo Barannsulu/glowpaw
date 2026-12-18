@@ -1,8 +1,19 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getVariant, product } from "@/config/product";
+import { getVariant, policies, product } from "@/config/product";
 import type { CheckoutRequest } from "@/lib/checkout";
 import { getShippingRateIds, getStripe, isAutomaticTaxEnabled } from "@/lib/stripe";
+
+const freeShipping: Stripe.Checkout.SessionCreateParams.ShippingOption.ShippingRateData = {
+  type: "fixed_amount",
+  display_name: "Free shipping",
+  fixed_amount: { amount: 0, currency: product.currency },
+  tax_behavior: "exclusive",
+  delivery_estimate: {
+    minimum: { unit: "business_day", value: policies.shipping.estimateDays.min },
+    maximum: { unit: "business_day", value: policies.shipping.estimateDays.max },
+  },
+};
 
 /**
  * POST /api/checkout
@@ -63,7 +74,9 @@ export async function POST(req: Request) {
       mode: "payment",
       line_items: lineItems,
       shipping_address_collection: { allowed_countries: ["US"] },
-      ...(shippingRates.length && { shipping_options: shippingRates.map((shipping_rate) => ({ shipping_rate })) }),
+      ...(shippingRates.length
+        ? { shipping_options: shippingRates.map((shipping_rate) => ({ shipping_rate })) }
+        : policies.shipping.free && { shipping_options: [{ shipping_rate_data: freeShipping }] }),
       phone_number_collection: { enabled: true },
       ...(automaticTax && { automatic_tax: { enabled: true } }),
       metadata: { cart: lines.map((l) => `${l.variantId}x${l.quantity}`).join(",") },

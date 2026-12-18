@@ -12,7 +12,9 @@ npm run dev     # http://localhost:3000
 | What | File |
 | --- | --- |
 | **Price** (`priceCents: 2499`), colors, gallery images | `src/config/product.ts` |
-| Contact email, shipping region | `src/config/product.ts` → `site` |
+| Contact email, shipping region, LLC legal name | `src/config/product.ts` → `site` |
+| Return window, free shipping, processing/delivery times | `src/config/product.ts` → `policies` |
+| Policy page text (Shipping, Returns, Privacy, Terms) | `src/app/{shipping,returns,privacy,terms}/page.tsx` |
 | Feature copy, FAQ, lifestyle moments | `src/content/copy.ts` |
 
 ### Product photos
