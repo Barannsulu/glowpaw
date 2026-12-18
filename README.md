@@ -41,6 +41,12 @@ Wired up and ready — it switches on as soon as keys are present.
 ### Shipping
 Create shipping rates in Dashboard → Product catalog → Shipping rates, then list their ids in `STRIPE_SHIPPING_RATE_IDS`. Without them, checkout collects the address but charges no shipping.
 
+### Sales tax (Stripe Tax)
+1. Dashboard → Tax: add your head office address and a registration for each state where you collect tax (start with the state you ship from).
+2. Set `STRIPE_AUTOMATIC_TAX=true` (locally in `.env.local`, on Netlify in Environment variables) and redeploy.
+
+Checkout then calculates sales tax from the customer's shipping address and adds it on top of the price. The leash uses tax code `txcd_99999999` (General – Tangible Goods), set in `src/config/product.ts`. If you use Shipping rates, set their tax behavior in Stripe too. With the flag off, no tax is charged.
+
 ### Going live
 Swap in `sk_live_...`, a live webhook secret, and your real `NEXT_PUBLIC_SITE_URL` in your host's environment settings (e.g. Vercel → Settings → Environment Variables).
 

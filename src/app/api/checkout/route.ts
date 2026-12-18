@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getVariant, product } from "@/config/product";
 import type { CheckoutRequest } from "@/lib/checkout";
-import { getShippingRateIds, getStripe } from "@/lib/stripe";
+import { getShippingRateIds, getStripe, isAutomaticTaxEnabled } from "@/lib/stripe";
 
 /**
  * POST /api/checkout
@@ -43,7 +43,9 @@ export async function POST(req: Request) {
           price_data: {
             currency: product.currency,
             unit_amount: product.priceCents,
+            tax_behavior: "exclusive",
             product_data: {
+              tax_code: product.taxCode,
               name: `${product.fullName} — ${v.name}`,
               description: "Leash only. Collar not included.",
               metadata: { variantId: v.id },
@@ -54,6 +56,7 @@ export async function POST(req: Request) {
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? new URL(req.url).origin;
   const shippingRates = getShippingRateIds();
+  const automaticTax = isAutomaticTaxEnabled();
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -62,6 +65,7 @@ export async function POST(req: Request) {
       shipping_address_collection: { allowed_countries: ["US"] },
       ...(shippingRates.length && { shipping_options: shippingRates.map((shipping_rate) => ({ shipping_rate })) }),
       phone_number_collection: { enabled: true },
+      ...(automaticTax && { automatic_tax: { enabled: true } }),
       metadata: { cart: lines.map((l) => `${l.variantId}x${l.quantity}`).join(",") },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/#shop`,

@@ -39,6 +39,8 @@ export const product = {
   /** ← Temporary price. Edit in cents: 2499 = $24.99 */
   priceCents: 2499,
   currency: "usd",
+  /** Stripe Tax product code. txcd_99999999 = General – Tangible Goods. */
+  taxCode: "txcd_99999999",
   maxQtyPerLine: 10,
 
   /** The 7 colors shown in the supplier's line-up photo. Confirm with supplier. */
