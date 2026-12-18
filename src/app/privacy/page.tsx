@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy Policy — GlowPaw" };
 
 export default function PrivacyPage() {
   return (
-    <PolicyPage title="Privacy Policy" intro={`This policy explains what information ${site.legalName} collects when you visit our website or place an order, and how we use it.`}>
+    <PolicyPage title="Privacy Policy" intro={`This policy explains what information ${site.legalName} (doing business as ${site.brand}) collects when you visit our website or place an order, and how we use it.`}>
       <Section title="Information we collect">
         <p>
           <strong className="text-white/85">When you place an order:</strong> your name, email address, shipping address, phone number and the items you

@@ -13,7 +13,7 @@ const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 export default function TermsPage() {
   return (
-    <PolicyPage title="Terms of Service" intro={`These terms apply when you use this website or buy from ${site.legalName} ("we", "us"). By placing an order, you agree to them.`}>
+    <PolicyPage title="Terms of Service" intro={`These terms apply when you use this website or buy from ${site.legalName}, doing business as ${site.brand} ("we", "us"). By placing an order, you agree to them.`}>
       <Section title="The product">
         <p>
           We sell the GlowPaw LED rechargeable dog leash. <strong className="text-white/85">The leash is sold on its own — collars and harnesses are not

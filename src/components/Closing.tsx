@@ -48,7 +48,7 @@ export function Footer() {
           <Link href="/terms" className="hover:text-white">Terms</Link>
           <a href={`mailto:${site.contactEmail}`} className="hover:text-white">Contact</a>
         </nav>
-        <p className="text-sm text-white/35">© {site.copyrightYear} {site.brand}. All rights reserved.</p>
+        <p className="text-sm text-white/35">© {site.copyrightYear} {site.legalName}. {site.brand} is operated by {site.legalName}.</p>
       </div>
     </footer>
   );

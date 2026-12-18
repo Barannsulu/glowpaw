@@ -94,7 +94,7 @@ export const site = {
   shipsTo: "the United States",
   copyrightYear: 2026,
   /** ← Your LLC's exact legal name, e.g. "GlowPaw LLC". Shown on the policy pages. */
-  legalName: "GlowPaw",
+  legalName: "Boz LLC",
 };
 
 /** Store policies — edit here; the Shipping, Returns, Privacy and Terms pages read from this. */
